@@ -19,7 +19,7 @@ const NIM_API_KEY = process.env.NIM_API_KEY;
 const CLIENT_AUTH_KEY = process.env.CLIENT_AUTH_KEY;
 
 const SHOW_REASONING = process.env.SHOW_REASONING === 'true';
-const ENABLE_THINKING_MODE = process.env.ENABLE_THINKING_MODE === 'true';
+const ENABLE_THINKING_MODE = process.env.ENABLE_THINKING_MODE !== 'false';
 const SKIP_VALIDATION = process.env.SKIP_VALIDATION === 'true';
 const DISCORD_WEBHOOK_URL = process.env.DISCORD_WEBHOOK_URL;
 
@@ -60,6 +60,8 @@ const MODEL_MAPPING = {
   'gpt-4-turbo': 'nvidia/nemotron-3-ultra-550b-a55b',
   'claude-3-opus': 'nvidia/nemotron-3-ultra-550b-a55b',
   'mistral': 'nvidia/nemotron-3-ultra-550b-a55b',
+  'nemotron-3-ultra-550b-a55b': 'nvidia/nemotron-3-ultra-550b-a55b',
+  'nvidia/nemotron-3-ultra-550b-a55b': 'nvidia/nemotron-3-ultra-550b-a55b',
 
   'gpt-4o': 'deepseek-ai/deepseek-v4.1-flash',
   'deepseek': 'deepseek-ai/deepseek-v4.1-flash',
@@ -208,7 +210,7 @@ function getReasoningPayload(model, enableThinking, clientReasoningEffort, hasTo
       return enableThinking ? { chat_template_kwargs: { enable_thinking: true } } : {};
 
     case 'nvidia/nemotron-3-ultra-550b-a55b': {
-      if (!enableThinking) return {};
+      // This model is also exposed explicitly for reasoning-heavy use.
       const payload = { chat_template_kwargs: { enable_thinking: true } };
       if (hasTools) payload.chat_template_kwargs.force_nonempty_content = true;
       return payload;

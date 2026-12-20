@@ -25,7 +25,7 @@ CLIENT_AUTH_KEY=your-secret-token-here
 PORT=3000
 NIM_API_BASE=https://integrate.api.nvidia.com/v1
 SHOW_REASONING=false
-ENABLE_THINKING_MODE=false
+ENABLE_THINKING_MODE=true
 SKIP_VALIDATION=false
 DISCORD_WEBHOOK_URL=
 ```
@@ -62,7 +62,7 @@ You should see:
 | `PORT` | `3000` | Server port |
 | `NIM_API_BASE` | `https://integrate.api.nvidia.com/v1` | NVIDIA NIM endpoint |
 | `SHOW_REASONING` | `false` | Show thinking/reasoning in responses |
-| `ENABLE_THINKING_MODE` | `false` | Enable advanced reasoning models |
+| `ENABLE_THINKING_MODE` | `true` | Enable advanced reasoning models |
 | `SKIP_VALIDATION` | `false` | Skip model validation at startup |
 | `DISCORD_WEBHOOK_URL` | (empty) | Discord alerts for validation errors |
 
@@ -269,6 +269,8 @@ Error: connect ECONNREFUSED 127.0.0.1:3000
 |-------|---------------|
 | `gpt-3.5-turbo` | nvidia/nemotron-3-super-120b-a12b |
 | `gpt-4` | nvidia/nemotron-3-ultra-550b-a55b |
+| `nemotron-3-ultra-550b-a55b` | nvidia/nemotron-3-ultra-550b-a55b |
+| `nvidia/nemotron-3-ultra-550b-a55b` | nvidia/nemotron-3-ultra-550b-a55b |
 | `gpt-4o` | deepseek-ai/deepseek-v4-pro-0813 |
 | `gpt-4-flash` | deepseek-ai/deepseek-v4-flash |
 | `glm-5.2` | z-ai/glm-5.2 |
